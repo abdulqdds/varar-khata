@@ -6,7 +6,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>ভাড়ার খাতা</title>
+<title>ভাড়ার খাতা (অফলাইন)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&family=Atma:wght@500;600&display=swap">
@@ -1487,12 +1487,12 @@ function applyRemove(id) {
    file and not inside claude.ai. The database is set up by bharar-khata-supabase-setup.sql: one table, ledger_docs,
    where each signed-in person reads and writes only their own rows. SB_KEY is the project's publishable key, which
    is meant to sit in a web page; the access rules in the database protect the data. Never put a secret key here. */
-const SB_URL = 'https://horcgedbbbyfzrewjsmg.supabase.co';
-const SB_KEY = 'sb_publishable_aIOXAccxmUvXJcaCpOtj-A_CUSdSkSM';
+const SB_URL = '';
+const SB_KEY = '';
 const ON_WEB = /^https?:$/.test(location.protocol) && !window.claude;
 // The offline app (offline/index.html on the website) is this same page with OFFLINE_APP true and SB_URL / SB_KEY
 // empty: no sign-in, and the ledger lives only on the phone or computer it is installed on, under its own key.
-const OFFLINE_APP = false;
+const OFFLINE_APP = true;
 const sbDoc = r => ({ id: r.id, data: () => r.body });
 // Postgres sends times like 2026-11-25T10:00:00.123456+00:00; some Safari versions can't read more than 3 decimals
 const sbMs = ts => Date.parse(String(ts).replace(/\.(\d+)/, (m, f) => '.' + (f + '00').slice(0, 3)));
