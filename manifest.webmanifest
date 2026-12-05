@@ -1,14 +1,14 @@
 {
-  "name": "ভাড়ার খাতা (অফলাইন)",
-  "short_name": "অফলাইন খাতা",
-  "description": "ইন্টারনেট ছাড়া ভাড়ার হিসাব; তথ্য শুধু এই ফোন বা কম্পিউটারে থাকে",
+  "name": "ভাড়ার খাতা",
+  "short_name": "ভাড়ার খাতা",
+  "description": "ভাড়াটিয়া, মাসের বিল, আদায় আর বকেয়ার হিসাব",
   "lang": "bn",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#EDF0EB",
-  "theme_color": "#23476B",
+  "theme_color": "#00563F",
   "categories": ["finance", "productivity"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
