@@ -23,6 +23,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Supabase, Google Fonts: straight to the network
+  // the offline app in offline/ has its own service worker and its own saved copy: leave its requests alone
+  if (url.pathname.startsWith(new URL('offline/', self.location).pathname)) return;
 
   // the page itself: always the newest from the network, the saved copy only when offline
   if (req.mode === 'navigate') {
