@@ -1,10 +1,10 @@
 // ভাড়ার খাতা: lets the website open like an installed app, also without internet.
 // Only this site's own files are kept. Ledger data (Supabase) and fonts always come from the network, never from here.
 // Paths are relative, so it works at the site root (Vercel) and in a sub-folder (GitHub Pages).
-// Raise the version when the list of files below changes.
-const CACHE = 'bharar-khata-app-v1';
+// Raise the version when the list of files below changes (v2: new icons, asked for as icon-….png?v=2).
+const CACHE = 'bharar-khata-app-v2';
 const PAGE = new URL('./', self.location).href;
-const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable-512.png?v=2', 'apple-touch-icon.png?v=2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
