@@ -1,9 +1,9 @@
 // ভাড়ার খাতা (অফলাইন): the offline app keeps its page, icons and fonts on the device, so it opens without internet.
 // Its ledger is saved inside the device (never sent anywhere). Raise the version when the list of files changes
-// (v2: new icons, asked for as icon-….png?v=2).
-const CACHE = 'bharar-khata-offline-v2';
+// (v2: new icons, asked for as icon-….png?v=2; v3: icons drawn anew in v98).
+const CACHE = 'bharar-khata-offline-v3';
 const PAGE = new URL('./', self.location).href;
-const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable-512.png?v=2', 'apple-touch-icon.png?v=2'];
+const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png?v=3', 'icon-512.png?v=3', 'icon-maskable-512.png?v=3', 'apple-touch-icon.png?v=3'];
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
