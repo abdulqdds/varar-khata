@@ -3,6 +3,7 @@
 // (v2: new icons, asked for as icon-….png?v=2; v3: icons drawn anew in v98).
 const CACHE = 'bharar-khata-offline-v3';
 const PAGE = new URL('./', self.location).href;
+const PAGE_WAIT = 3000;
 const SHELL = ['./', 'manifest.webmanifest', 'icon-192.png?v=3', 'icon-512.png?v=3', 'icon-maskable-512.png?v=3', 'apple-touch-icon.png?v=3'];
 const FONTS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 
@@ -33,13 +34,16 @@ self.addEventListener('fetch', e => {
   // the Bangla font, so the app looks the same offline
   if (FONTS.includes(url.origin)) { e.respondWith(savedFirst(req)); return; }
   if (url.origin !== self.location.origin) return;
-  // the page: the newest from the website when online (that is how updates arrive), the saved copy when offline
+  // the page: the newest from the website when online (that is how updates arrive), the saved copy when offline, or after
+  // PAGE_WAIT on a slow connection (the download goes on behind it, so the next opening is up to date)
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req)
-        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(PAGE, copy)); } return res; })
-        .catch(() => caches.match(PAGE).then(hit => hit || Response.error()))
-    );
+    const net = fetch(req).then(async res => {
+      if (res.ok) { const copy = res.clone(); await caches.open(CACHE).then(c => c.put(PAGE, copy)).catch(() => {}); }
+      return res;
+    });
+    const late = new Promise(ok => setTimeout(ok, PAGE_WAIT)).then(() => caches.match(PAGE)).then(hit => hit || net);
+    e.waitUntil(net.then(() => {}, () => {}));
+    e.respondWith(Promise.race([net, late]).catch(() => caches.match(PAGE)).then(r => r || Response.error()));
     return;
   }
   e.respondWith(savedFirst(req));
