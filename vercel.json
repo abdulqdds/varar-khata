@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/keep-awake.js": { "includeFiles": "index.html" }
+  },
+  "crons": [
+    { "path": "/api/keep-awake", "schedule": "10 3 * * *" },
+    { "path": "/api/keep-awake", "schedule": "10 11 * * *" },
+    { "path": "/api/keep-awake", "schedule": "10 19 * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
